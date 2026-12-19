@@ -1,0 +1,195 @@
+{
+  "dataset": "UCI Statlog (German Credit Data), german.data",
+  "n_rows": 1000,
+  "bad_credit_rate": 0.3,
+  "n_train": 800,
+  "n_test": 200,
+  "excluded_from_features": [
+    "personal_status_sex",
+    "foreign_worker",
+    "age_years"
+  ],
+  "model_comparison": [
+    {
+      "model": "Logistic regression",
+      "cv_roc_auc_mean": 0.7625744047619047,
+      "cv_roc_auc_std": 0.058248356054301016,
+      "test_accuracy_at_0.5": 0.745,
+      "test_precision_at_0.5": 0.5517241379310345,
+      "test_recall_at_0.5": 0.8,
+      "test_f1_at_0.5": 0.6530612244897959,
+      "test_roc_auc": 0.8044047619047618,
+      "test_brier": 0.18507758987704487,
+      "test_cost_per_applicant_at_0.5": 0.495
+    },
+    {
+      "model": "Random forest",
+      "cv_roc_auc_mean": 0.7856956845238094,
+      "cv_roc_auc_std": 0.044567163632094585,
+      "test_accuracy_at_0.5": 0.78,
+      "test_precision_at_0.5": 0.7,
+      "test_recall_at_0.5": 0.4666666666666667,
+      "test_f1_at_0.5": 0.56,
+      "test_roc_auc": 0.785297619047619,
+      "test_brier": 0.164026875,
+      "test_cost_per_applicant_at_0.5": 0.86
+    },
+    {
+      "model": "Hist. gradient boosting",
+      "cv_roc_auc_mean": 0.7806919642857142,
+      "cv_roc_auc_std": 0.041070485021942986,
+      "test_accuracy_at_0.5": 0.71,
+      "test_precision_at_0.5": 0.5166666666666667,
+      "test_recall_at_0.5": 0.5166666666666667,
+      "test_f1_at_0.5": 0.5166666666666667,
+      "test_roc_auc": 0.7682142857142857,
+      "test_brier": 0.19176184439572602,
+      "test_cost_per_applicant_at_0.5": 0.87
+    }
+  ],
+  "selected_model": "Random forest",
+  "selected_cv_roc_auc_mean": 0.7856956845238094,
+  "selected_cv_roc_auc_std": 0.044567163632094585,
+  "cost_matrix": {
+    "false_negative": 5,
+    "false_positive": 1
+  },
+  "cost_optimal_threshold_from_oof_train": 0.18,
+  "test_metrics_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.78,
+    "precision": 0.7,
+    "recall": 0.4666666666666667,
+    "f1": 0.56,
+    "roc_auc": 0.785297619047619,
+    "brier": 0.164026875,
+    "tn": 128,
+    "fp": 12,
+    "fn": 32,
+    "tp": 28,
+    "total_cost": 172,
+    "cost_per_applicant": 0.86
+  },
+  "test_metrics_at_cost_optimal_threshold": {
+    "threshold": 0.18,
+    "accuracy": 0.515,
+    "precision": 0.36879432624113473,
+    "recall": 0.8666666666666667,
+    "f1": 0.5174129353233831,
+    "roc_auc": 0.785297619047619,
+    "brier": 0.164026875,
+    "tn": 51,
+    "fp": 89,
+    "fn": 8,
+    "tp": 52,
+    "total_cost": 129,
+    "cost_per_applicant": 0.645
+  },
+  "baseline_approve_everyone": {
+    "accuracy": 0.7,
+    "cost_per_applicant": 1.5,
+    "recall": 0.0
+  },
+  "fairness_by_sex": [
+    {
+      "group": "female",
+      "n": 61,
+      "bad_credit_rate": 0.3279,
+      "flag_rate_pred_bad": 0.6885,
+      "tpr_recall": 0.8,
+      "fpr": 0.6341,
+      "precision": 0.381,
+      "accuracy": 0.5082,
+      "tp": 16,
+      "fn": 4,
+      "fp": 26,
+      "tn": 15
+    },
+    {
+      "group": "male",
+      "n": 139,
+      "bad_credit_rate": 0.2878,
+      "flag_rate_pred_bad": 0.7122,
+      "tpr_recall": 0.9,
+      "fpr": 0.6364,
+      "precision": 0.3636,
+      "accuracy": 0.518,
+      "tp": 36,
+      "fn": 4,
+      "fp": 63,
+      "tn": 36
+    }
+  ],
+  "fairness_by_age_group": [
+    {
+      "group": "<=24",
+      "n": 39,
+      "bad_credit_rate": 0.4872,
+      "flag_rate_pred_bad": 0.8205,
+      "tpr_recall": 0.8947,
+      "fpr": 0.75,
+      "precision": 0.5312,
+      "accuracy": 0.5641,
+      "tp": 17,
+      "fn": 2,
+      "fp": 15,
+      "tn": 5
+    },
+    {
+      "group": "25-34",
+      "n": 66,
+      "bad_credit_rate": 0.3333,
+      "flag_rate_pred_bad": 0.6667,
+      "tpr_recall": 0.8182,
+      "fpr": 0.5909,
+      "precision": 0.4091,
+      "accuracy": 0.5455,
+      "tp": 18,
+      "fn": 4,
+      "fp": 26,
+      "tn": 18
+    },
+    {
+      "group": "35-49",
+      "n": 63,
+      "bad_credit_rate": 0.2063,
+      "flag_rate_pred_bad": 0.6825,
+      "tpr_recall": 0.9231,
+      "fpr": 0.62,
+      "precision": 0.2791,
+      "accuracy": 0.4921,
+      "tp": 12,
+      "fn": 1,
+      "fp": 31,
+      "tn": 19
+    },
+    {
+      "group": "50+",
+      "n": 32,
+      "bad_credit_rate": 0.1875,
+      "flag_rate_pred_bad": 0.6875,
+      "tpr_recall": 0.8333,
+      "fpr": 0.6538,
+      "precision": 0.2273,
+      "accuracy": 0.4375,
+      "tp": 5,
+      "fn": 1,
+      "fp": 17,
+      "tn": 9
+    }
+  ],
+  "top_permutation_importance": {
+    "checking_account_status": 0.1185,
+    "savings_account": 0.0192,
+    "purpose": 0.0125,
+    "other_debtors": 0.0116,
+    "credit_history": 0.009,
+    "residence_since": 0.007,
+    "housing": 0.0068,
+    "telephone": 0.0065,
+    "other_installment_plans": 0.006,
+    "duration_months": 0.0048,
+    "installment_rate_pct": 0.0022,
+    "job": 0.002
+  }
+}

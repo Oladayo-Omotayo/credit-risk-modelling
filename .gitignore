@@ -1,0 +1,18 @@
+# Raw data is downloaded from UCI by src/download_data.py, not redistributed
+data/raw/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Model artefacts / local outputs
+*.pkl
+*.joblib
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
