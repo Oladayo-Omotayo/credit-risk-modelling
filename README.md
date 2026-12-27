@@ -214,7 +214,7 @@ python src/train.py   # downloads data from UCI if needed, trains, writes result
 Outputs: `results/metrics.json`, `results/model_comparison.csv`,
 `results/fairness_by_sex.csv`, `results/fairness_by_age_group.csv`,
 `results/threshold_cost_curve_oof.csv`,
-`results/permutation_importance.csv`, and figures (PNG + SVG) in
+`results/permutation_importance.csv`, and figures (SVG) in
 `figures/`.
 
 ## Repository structure
@@ -227,7 +227,7 @@ Outputs: `results/metrics.json`, `results/model_comparison.csv`,
 │   ├── download_data.py   # fetches german.data from UCI into data/raw/
 │   ├── train.py           # end-to-end training, thresholding, fairness audit
 │   └── make_workflow_diagram.py  # plain-English workflow diagram
-├── figures/               # PNG + SVG
+├── figures/               # SVG
 └── results/               # metrics and audit tables from the reported run
 ```
 
